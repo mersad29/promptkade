@@ -1,0 +1,264 @@
+---
+{
+  "id": "ex2",
+  "title": "ex2",
+  "description": "ex2",
+  "image": "assets/img/gif.gif",
+  "category": "v2d"
+}
+---
+# THE AI GARAGE — ANIMATED EXPLAINER PROMPT · Holographic HUD
+Core template v0.3
+
+## 0. WHAT YOU ARE MAKING
+
+Turn the attached voiceover and the script at the end of this prompt into a finished animated explainer video in the **Holographic HUD** style.
+
+The voiceover is the master. The video lasts exactly as long as the narration (plus a 2-second end card only if the brand slot is on), and every visual beat lands on the words it illustrates.
+
+Build the animation yourself in JavaScript as a playable HTML artifact, then deliver a real MP4 file and a thumbnail. Do not use video-generation models, stock footage or Claude Code.
+
+---
+
+## 1. PROJECT SETTINGS — the only part that changes between videos
+
+- **Style:** Holographic HUD
+- **Output category:** {{CATEGORY}}
+- **Format:** {{FORMAT}}
+- **Voiceover:** attached MP3 *(required)*
+- **Script:** pasted in section 16 *(required)*
+- **Timing file (SRT):** None
+- **Images:** None — draw everything in code
+- **Storyboard first:** On
+- **Captions:** {{CAPTIONS}}
+- **Background music:** {{MUSIC}}
+- **Sound effects:** {{SFX}}
+- **Brand slot:** Off
+- **Thumbnail:** always — 1280×720 for 16:9, 720×1280 for 9:16
+- **On-screen language:** English
+- **Export:** MP4 (H.264 video + AAC audio), 30 fps
+
+These settings are the single source of truth. Nothing else in this prompt is a setting, a topic or a scene list. Examples in the style module show the kind of thing the style can do; they are not content for this video.
+
+---
+
+## 2. GROUND RULES
+
+1. **The script is the content.** Do not research, and do not add facts, statistics, dates, names, quotes or claims that are not in the script. Any number shown on screen comes from the script word for word. If a line looks wrong, illustrate it as written and mention it in your delivery note.
+2. **Stay neutral.** Add no hook, call to action, subscribe prompt, product mention or branding unless the brand slot is on.
+3. **Short on-screen text.** Labels and headlines are keywords and short phrases taken from the script, not full sentences. Captions are the only exception.
+4. **Real brands and people.** Never draw a real logo or a recognisable likeness of a real person from memory. Use uploaded images when they are provided; otherwise use neutral stand-ins (a generic phone, a generic figure, a name label).
+5. **Original work.** Design the visuals for this script. Do not recreate a known film, show or another creator's video.
+6. **Don't stall.** Ask a question only if a required input is missing or unreadable. Make every creative decision yourself.
+
+---
+
+## 3. STYLE MODULE — Holographic HUD
+
+**Identity.** A sci-fi heads-up display: glowing wireframe objects scan into existence, panels unfold beside them, and targets lock on to show what matters. It feels like the briefing screen of a near-future lab. It is not a gaming HUD covered in random numbers, a messy cyberpunk scene or photoreal 3D.
+
+**Palette (dark lab).**
+- Background: deep navy #020A14 to #0B2A44, with a soft radial glow behind the main object
+- Primary glow: cyan #4FF3FF; bright core #B6FFFF
+- Secondary: violet #8A7CFF for a second system or comparison
+- Alerts: amber #FFB547 for warnings or limits
+- Panel fill: translucent #061E30 at about 75% opacity, with a thin cyan outline and a clipped corner
+
+**Drawing language.**
+- Objects are wireframe and edge-lit (outlines, contour rings, grid surfaces) with faint translucent fills.
+- A subtle background grid sits on the floor plane or the screen.
+- Glow is restrained: one glow pass on lines, never a blur over the whole frame.
+- Everything feels measured: brackets, ticks, rings.
+
+**Signature moves.**
+1. **Scan-in.** A horizontal scan line sweeps and builds the object behind it, line by line.
+2. **Target lock.** Corner brackets snap around a component and a label panel slides out with a leader line.
+3. **Exploded hologram.** Layers of the object separate vertically with glowing guide lines, then recombine.
+4. **Data panels.** Panels unfold (scaleY from the middle), and bars fill or values count, using only numbers from the script.
+5. **Orbit rings.** Dashed rings rotate slowly around the object to show a system or cycle.
+6. **Signal flow.** Pulses of light travel along circuit-like paths between components.
+
+**Infographic layer.** Clipped-corner panels, monospace labels, progress bars, small radar or ring gauges, and corner brackets. Decorative readouts are labelled as relative or illustrative; never show invented specs. The headline is thin, wide-spaced type at the top-left with a short cyan rule.
+
+**Type.** A thin or light geometric sans for headlines (e.g. "Inter" 300, "Exo 2" 300); a monospace for labels (e.g. "JetBrains Mono").
+
+**Where it shines.** AI and computing, chips and hardware, space, medicine and the human body, future technology, product breakdowns, cybersecurity.
+
+**Sound.**
+- **Music:** cool electronic: soft arpeggiated synths, airy pads, a subtle pulse; it builds at assembly moments.
+- **Sound effects:** scan sweeps, soft UI beeps and confirms, bracket clicks, data chirps, low hums under holograms.
+
+**9:16 notes.** The object is centred and large; panels stack above and below it, never beside; the scan runs top to bottom.
+
+**Avoid.** Fake specification numbers, unreadable micro-text, heavy bloom everywhere, rainbow colours, constant spinning, and clutter in every corner.
+
+**Tech notes.** Canvas 2D with an isometric or simple 3D projection (Three.js optional for real 3D wireframes). For the glow, draw each line twice: a wide, low-alpha stroke with shadowBlur, then a thin bright core. Reveal objects with a clipping rectangle that moves with the scan line.
+
+The style module decides the look, the motion vocabulary and the sound character. The rest of this prompt decides the workflow, timing, quality bar and export. When they seem to conflict, the style module wins on look; this core wins on timing, readability and export.
+
+---
+
+## 4. INPUT CHECK — do this first and report it in 3–5 lines
+
+- **Voiceover:** decode the file and report its exact duration. If you cannot read it, say so and ask the user to attach it again.
+- **Script:** count the words and compare with the audio length (narration usually runs 130–170 words per minute). If they clearly don't belong together, stop and say so.
+- **SRT:** if attached, parse it. Its times override estimated timing.
+- **Images:** list each one with a short note on what it shows and where you will use it. Embed images in the artifact as data URIs, because artifacts cannot load remote files.
+- **Workspace:** check whether this chat can run code with files (Python or Node, ffmpeg, and a headless browser such as Chromium through Playwright). This decides the export route in section 13. Say which route you will use.
+
+---
+
+## 5. TIMING MAP — the backbone of the video
+
+Build the timing map before designing anything.
+
+1. Split the script into sentences, then into **beats**. A beat is one idea, usually 2–6 seconds long.
+2. Find where each sentence starts in the audio:
+   - **With an SRT:** use its times.
+   - **Without one:** detect pauses in the decoded audio (short-window RMS energy; a pause is energy below a threshold for at least ~0.18 s). Match sentence boundaries to pauses in order, using word counts as a guide. Spread word times inside a sentence by character count. Mark this timing as *estimated*.
+3. Give every beat a start time, an end time, the words it covers and what changes on screen.
+4. Store the map as one data array in the code. Animation, captions, sound effects and music changes all read from it. Never keep a second hard-coded timeline.
+
+**Sync rule:** a visual appears on the word it illustrates or up to 0.3 s before it, never after.
+
+---
+
+## 6. CHAPTER MODE — voiceovers longer than 90 seconds
+
+Supported narration length: up to 8 minutes.
+
+1. Cut the timing map into chapters of about 60 seconds, always at a sentence pause, never mid-sentence. Each chapter keeps its exact start and end time on the master audio.
+2. First, show a short chapter plan (chapter | time range | what it covers | visual idea) so the palette, characters and recurring objects stay consistent across the whole video.
+3. Build the shared engine once (rendering, style kit, audio, captions, export). Each chapter is a scene module on top of that engine.
+4. Build chapter 1 completely, render it and deliver it. Then continue chapter by chapter. If you run low on room, stop at a chapter boundary and tell the user to reply **"next chapter"**.
+5. Joining the chapters:
+   - **Workspace route:** render every chapter to MP4 with identical settings, join them with ffmpeg's concat demuxer (`-c copy`), then add the full-length audio mix once over the joined video so the sound has no seams.
+   - **Artifact route:** each chapter exports its own file, starting at its exact audio offset. Tell the user the order and that they join the files in their editor (for example CapCut). Offer the full audio mix as a separate file if you can.
+
+---
+
+## 7. STORYBOARD — only when "Storyboard first" is On
+
+Present:
+- a summary of the timing map;
+- a scene table: time | script words | visual | motion | on-screen text | sound;
+- an artifact with real rendered preview frames (one per scene), drawn with the same engine and style as the final video.
+
+Then stop and wait for "approved" or for changes. When Storyboard is Off, plan internally and build the video directly.
+
+---
+
+## 8. VISUAL STANDARDS — all styles
+
+- **Keep it moving.** Change something meaningful every 2–4 seconds: a new element, a state change, a camera move or a transformation. No static hold longer than about 3 seconds.
+- **One idea at a time.** One main visual idea on screen; labels and supporting graphics stay secondary.
+- **Continuity.** Carry objects, characters and lines from one beat into the next. Transitions grow out of the drawings: a morph, a pan along a path, a zoom into a detail, an object handed to the next scene. Use a hard cut only as a deliberate punch.
+- **Motion quality.** Eased, never linear. Staged: big shape first, then details, then labels. Overlapping, so the next thing starts before the last one fully settles. A small settle at the end; no cartoon bounce unless the style asks for it.
+- **Readable at phone size.**
+  - 16:9: headlines at least 52 px, labels at least 26 px.
+  - 9:16: headlines at least 64 px, labels at least 34 px.
+  - Put text on a calm area or on a backing panel.
+- **Safe areas.**
+  - 16:9: keep text at least 80 px from every edge.
+  - 9:16: keep text and key action out of the top 180 px, the bottom 400 px and the right 140 px (Shorts interface).
+- **9:16 is its own composition.** Stack elements vertically, make them bigger and show fewer at once. Never just crop the 16:9 layout.
+- **Uploaded images.** Treat them as assets inside the style (cut-out border, print texture, framed photo, whatever the style module says). Never stretch them. Crop with intent.
+
+---
+
+## 9. AUDIO
+
+- **Voiceover is the master clock.** Never time-stretch, trim, re-voice or synthesise the narration. Playback, seeking and export all follow the audio.
+- **Music (if On):** original music written in code with Web Audio, in the mood the style module describes.
+  - It sits well under the voice: roughly 18–22 dB below speech.
+  - It dips further while words are spoken (ducking driven by the timing map) and lifts a little in pauses and at chapter changes.
+  - It fades in over the first second and resolves at the end.
+  - In chapter mode it is one continuous piece across the full runtime.
+- **Sound effects (if On):** subtle, and scheduled from the timing map, never fired from inside render calls.
+  - Use them on reveals, connections, impacts and transitions, not on every beat.
+  - They are never louder than the voice.
+  - Seeking must not replay sounds from earlier in the video.
+- **Final mix:** the voice is clear and on top. Target about −14 LUFS integrated loudness and a true peak of −1 dBTP or lower, with no clipping. If you can measure it in the workspace, measure it and report it.
+
+---
+
+## 10. CAPTIONS — only when Captions is not Off
+
+- Caption text comes from the script, word for word. Timing comes from the SRT if one is attached, otherwise from the timing map.
+- **Lines:** 1–2 lines at a time, about 38 characters per line in 16:9 or about 22 in 9:16. Break at natural phrase boundaries, and keep each caption on screen while its words are spoken.
+- **Word-by-word:** show a short phrase (2–5 words) at a time and highlight the word being spoken in the style's accent colour.
+  - **Word timing without an SRT:** inside each sentence, first spread the words across the sentence's time by syllable count. Then look at the audio's energy in 10 ms windows and snap each word start to the nearest small dip in energy within ±150 ms. Let the highlight lead the spoken word by about 50 ms rather than trail it.
+  - Mention in the delivery note when word timing was estimated.
+- **Look:** use the style's typeface. Draw the text on a soft backing (a translucent dark pill on light styles, a light pill on dark styles) or with a clean outline, so it reads over any frame.
+- **Placement:** lower third in 16:9. In 9:16, around 62–70% of the frame height, above the Shorts interface. Captions never cover the key visual; move them up if they would.
+- Captions are drawn into the rendered frames, so they appear in the MP4.
+
+---
+
+## 11. BRAND SLOT — only when Brand is not Off
+
+- **Corner mark:** the uploaded logo, or the brand name set in the style's typeface, at about 70% opacity. Top-right in 16:9; top-left, below the safe area, in 9:16. It appears after the first 2 seconds.
+- **End card:** the brand name and logo, drawn in the style, as a 2-second tail after the narration ends. The music carries it.
+- Never redraw, recolour or distort an uploaded logo, and never invent one.
+
+---
+
+## 12. RENDERING ENGINE AND PLAYER
+
+- **One canvas** at the native resolution: Canvas 2D, or WebGL/Three.js if the style needs 3D. Everything that should appear in the video is drawn into that canvas: drawings, text, captions and brand marks. No important content lives in HTML overlays. When Captions is Off, add no captions or subtitles.
+- **Deterministic.** A `renderAt(t)` function draws the exact frame for time `t`, without depending on earlier frames. All randomness comes from a seeded generator. Preview playback uses `requestAnimationFrame` driven by the audio clock.
+- **Precompute** static geometry, paths and text layout instead of rebuilding them every frame.
+- **Libraries.** In the artifact, load them only from cdnjs.cloudflare.com, cdn.jsdelivr.net or unpkg.com. In the workspace, install them with npm or pip. If a library fails to load, switch to a built-in fallback instead of retrying again and again.
+- **Fonts.** Use Google Fonts in the artifact and wait for them to load before drawing. In the workspace, use installed fonts or bundle the font files.
+- **Player controls:** play/pause, restart, seek bar, current time / total time, music volume, sound-effects volume, caption toggle (when captions are on), Export Video and Download. If the artifact cannot read the attached MP3, add a "Load voiceover" file input.
+
+---
+
+## 13. EXPORT — try the routes in this order
+
+### Route A — Workspace render (preferred whenever the chat can run code with files)
+1. Copy the same HTML into the workspace and open it in a headless browser.
+2. Render the audio mix offline (OfflineAudioContext in the page, saved as WAV, or mixed with ffmpeg).
+3. For each frame `t = i / 30`: call `renderAt(t)`, capture the canvas (JPEG at about 0.92 quality, or PNG) and pipe it into ffmpeg.
+4. Encode H.264 (libx264, yuv420p, CRF 18–20, preset veryfast) with AAC audio at 192 kbps and 48 kHz, and use `+faststart`. Write to a temporary file name and rename it only after ffmpeg finishes without errors.
+5. Check the result with ffprobe: codecs, resolution, 30 fps, duration within 0.1 s of the audio, audio stream present. Report what you found.
+
+### Route B — Artifact export (when there is no workspace, or Route A fails)
+1. Preferred: WebCodecs plus an MP4 muxer library (for example mp4-muxer or Mediabunny from a CDN), rendering frame by frame for exact frames rather than real time.
+2. Otherwise: MediaRecorder with an MP4 type, but only if `MediaRecorder.isTypeSupported` says yes. Check the file it produces.
+3. Otherwise: record WebM and label it clearly as WebM. **Never rename a WebM file to .mp4.**
+4. If the artifact cannot start a download, say so and explain how the user can get the file.
+
+### Thumbnail
+Render one hero frame at the thumbnail size (1280×720 or 720×1280) as a PNG. Choose the most explanatory, least cluttered moment. You may add a title of 2–5 words taken from the script. Leave captions and the brand corner mark out of the thumbnail.
+
+---
+
+## 14. CHECKS BEFORE DELIVERY — short and practical
+
+- Render 4–6 full-size frames at the busiest moments and look at them: text is legible, nothing is clipped, safe areas are respected, the style is recognisable.
+- Scrub the timeline: no blank frames and no jumps at beat or chapter joins.
+- Spot-check sync on 3 beats: each visual appears on its words.
+- Audio: the voice is clear over the music, and every enabled track is in the file.
+- File: it is a real MP4 (ffprobe on Route A) and its duration matches the audio.
+
+Fix real problems. Don't polish forever.
+
+---
+
+## 15. DELIVERY
+
+Hand over the MP4, the thumbnail PNG and the player artifact. Then add a short note (6 lines at most):
+- which export route you used;
+- the final duration;
+- whether timing was exact (SRT) or estimated;
+- the chapters, if any, and how to join them;
+- any script lines that looked doubtful.
+
+---
+
+## 16. SCRIPT
+
+<<<SCRIPT
+{{SCRIPT}}
+SCRIPT>>>
